@@ -1,0 +1,44 @@
+// DEBUG HELPER: Add to MainWindow.xaml.cs if you need to monitor carbon calculation
+
+// Paste this into the StartDeepScan method AFTER: await monitor.CollectData();
+// to see detailed debug output:
+
+/*
+                // ===== CARBON CALCULATION DEBUG =====
+                if (monitor.GreenScore > 0)
+                {
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[CARBON] Score={monitor.GreenScore}, " +
+                        $"CPU={monitor.CpuUsage:F1}%, " +
+                        $"RAM={monitor.RamUsagePercent:F1}%, " +
+                        $"Today={monitor.CarbonOffsetTodayGrams:F6}g, " +
+                        $"Lifetime={monitor.LifetimeCarbonGrams:F2}g");
+                }
+*/
+
+// To enable:
+// 1. In Visual Studio, open "Debug > Windows > Output"
+// 2. Uncomment the block above
+// 3. Run the app - you'll see debug output every 2 seconds
+
+// Example expected output:
+// [CARBON] Score=65, CPU=15.5%, RAM=45.2%, Today=0.003824g, Lifetime=0.125g
+// [CARBON] Score=72, CPU=12.3%, RAM=42.8%, Today=0.004156g, Lifetime=0.125g
+// [CARBON] Score=68, CPU=18.9%, RAM=48.5%, Today=0.004489g, Lifetime=0.125g
+
+// ===== LEDGER DEBUG: Read metrics.json directly =====
+
+// If you want to see what's stored in metrics.json:
+// 1. Navigate to the app's directory (where DRYRUN.exe runs from)
+// 2. Open or view metrics.json
+// 3. Look for TotalSavingsGrams (should have many decimal places)
+
+// Example metrics.json structure:
+/*
+[
+  {
+    "Date": "2025-01-15T00:00:00",
+    "TotalSavingsGrams": 0.0038240000000000001
+  }
+]
+*/
